@@ -1,10 +1,10 @@
 import { existsSync } from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
 
-// Local runs read secrets from .env (see .env.example). CI gets them from GitHub Actions secrets.
+// Local runs read secrets from .env (see README → Run it). CI gets them from GitHub Actions secrets.
 if (existsSync('.env')) process.loadEnvFile('.env');
 
-const { AUTH_STATE, env } = await import('./src/env');
+const { AUTH_STATE, env, signatureHeaders } = await import('./src/env');
 
 const storefront = { storageState: AUTH_STATE };
 
@@ -21,17 +21,18 @@ export default defineConfig({
     baseURL: env.storeUrl,
     locale: 'en-US',
     timezoneId: 'Europe/Warsaw',
-    trace: 'retain-on-failure',
+    // The CI report is public, and a trace holds request headers: the unlock cookie, API token and signature.
+    trace: process.env.CI ? 'off' : 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },
   projects: [
     // Unlocks the password-protected dev store once and saves the cookie for every browser project.
     // No trace: the report is public, and it must never hold the storefront password.
-    { name: 'setup', testMatch: /storefront\.setup\.ts/, use: { trace: 'off', screenshot: 'off', video: 'off' } },
+    { name: 'setup', testMatch: /storefront\.setup\.ts/, use: { trace: 'off', screenshot: 'off', video: 'off', extraHTTPHeaders: signatureHeaders } },
 
     // Storefront API: no browser, no storefront password, only the public Storefront access token.
-    { name: 'api', testDir: './tests/api', use: { trace: 'off' } },
+    { name: 'api', testDir: './tests/api', use: { trace: 'off', extraHTTPHeaders: signatureHeaders } },
 
     // Theme pages in every engine and on phones.
     { name: 'chromium', testDir: './tests/storefront', dependencies: ['setup'], use: { ...devices['Desktop Chrome'], ...storefront } },

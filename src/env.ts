@@ -6,6 +6,21 @@ export const env = {
   storefrontToken: process.env.SHOPIFY_STOREFRONT_TOKEN,
 };
 
+/**
+ * Shopify's crawler access signature (Online Store → Preferences → Crawler access). It identifies these tests as
+ * the store owner's own, so bot protection doesn't answer with HTTP 429. Empty when no signature is set.
+ * Send it to the store only, never to other hosts.
+ */
+export const signatureHeaders: Record<string, string> =
+  process.env.SHOPIFY_SIGNATURE_INPUT && process.env.SHOPIFY_SIGNATURE
+    ? {
+        'Signature-Input': process.env.SHOPIFY_SIGNATURE_INPUT,
+        Signature: process.env.SHOPIFY_SIGNATURE,
+        // The quotes are part of the value.
+        'Signature-Agent': '"https://shopify.com"',
+      }
+    : {};
+
 /** Browser storage (the storefront_digest cookie) saved by the setup project after unlocking the store. */
 export const AUTH_STATE = '.auth/storefront.json';
 

@@ -44,7 +44,7 @@ Checkout runs in one browser: it is Shopify's own page, the same in every engine
 | Push to `main`, pull request | Everything except `@orders` |
 | Nightly (03:00 UTC), manual run | Everything, including `@orders` (places Bogus Gateway test orders) |
 
-The HTML report of the latest `main` run is published to GitHub Pages. Failed tests keep a trace, a screenshot and a video. The setup and API projects record no trace, so the storefront password and the access token never reach the public report.
+The HTML report of the latest `main` run is published to GitHub Pages. Failed tests keep a screenshot and a video. Traces are recorded only in local runs, because they hold request headers, which would put the unlock cookie, access token and crawler signature in the public report.
 
 ## Entry and exit
 

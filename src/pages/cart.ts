@@ -1,13 +1,17 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { escapeRegExp } from '../data/money';
 import { numericId } from '../data/catalog';
+import { signatureHeaders } from '../env';
 
 /**
  * Puts a variant in the browser's cart through the theme's AJAX cart API.
  * It shares cookies with the page, so it is the fast way to arrange a cart before testing the UI.
  */
 export async function addToCart(page: Page, variantGid: string, quantity = 1): Promise<void> {
-  const response = await page.request.post('/cart/add.js', { data: { items: [{ id: Number(numericId(variantGid)), quantity }] } });
+  const response = await page.request.post('/cart/add.js', {
+    headers: signatureHeaders,
+    data: { items: [{ id: Number(numericId(variantGid)), quantity }] },
+  });
   expect(response.ok(), `POST /cart/add.js → ${response.status()}`).toBeTruthy();
 }
 

@@ -28,6 +28,8 @@ jobs:
     env:
       SHOPIFY_STOREFRONT_PASSWORD: ${{ secrets.SHOPIFY_STOREFRONT_PASSWORD }}
       SHOPIFY_STOREFRONT_TOKEN: ${{ secrets.SHOPIFY_STOREFRONT_TOKEN }}
+      SHOPIFY_SIGNATURE_INPUT: ${{ secrets.SHOPIFY_SIGNATURE_INPUT }}
+      SHOPIFY_SIGNATURE: ${{ secrets.SHOPIFY_SIGNATURE }}
       PLACE_ORDERS: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.place_orders) }}
     steps:
       - uses: actions/checkout@v7

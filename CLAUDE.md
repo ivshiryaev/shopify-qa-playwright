@@ -56,4 +56,5 @@ Things that are easy to get wrong:
 - Claude must not enter card numbers (test ones included) or passwords on the store.
 - Ask before changing anything in the store admin. Payment and account settings are the user's to change. Leave existing discounts, the owner's checkout app and its dev preview alone.
 - Ask before creating the GitHub repo, adding secrets or enabling Pages.
-- Before the report is published, check what its traces hold. Only `setup` and `api` have tracing off. Browser projects keep traces on failure, and those can include the unlock cookie and, through the `api` and `cheapest` fixtures, the Storefront token header.
+- Traces hold request headers (unlock cookie, API token, crawler signature), so they are off in CI, where the report is public. Keep them off.
+- Bot protection can answer with HTTP 429. `signatureHeaders` in `src/env.ts` signs requests to the store and must not go to other hosts. If 429s come back, check whether the signature has expired (90 days at most), and don't retry in a loop.
