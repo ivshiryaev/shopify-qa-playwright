@@ -1,0 +1,25 @@
+{
+  "name": "shopify-qa-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end and API tests for a Shopify Plus development store, written with Playwright and TypeScript.",
+  "license": "MIT",
+  "author": "Ivan Shyriaiev",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:api": "playwright test --project=api",
+    "test:no-orders": "playwright test --grep-invert @orders",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}
