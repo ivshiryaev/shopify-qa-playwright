@@ -12,7 +12,7 @@ The suite covers standard Shopify behaviour a real store depends on: the catalog
 | Theme: product page, variants, sold-out and sale states, cart drawer, cart page, search | 12 | [`tests/storefront`](tests/storefront) | Chromium, Firefox, WebKit, Pixel 7, iPhone 15 |
 | Checkout: validation, discount codes, shipping rates, approved and declined payments | 7 | [`tests/checkout`](tests/checkout) | Chromium |
 
-Test cases have IDs (`TC-API-01`, `TC-UI-01`, `TC-CO-01`, …) that match [`docs/test-cases.md`](docs/test-cases.md). The approach is in [`docs/test-plan.md`](docs/test-plan.md), and bugs found while testing are in [`docs/bug-reports`](docs/bug-reports).
+Test cases have IDs (`TC-API-01`, `TC-UI-01`, `TC-CO-01`, …) that match [`docs/test-cases.md`](docs/test-cases.md). The approach is in [`docs/test-plan.md`](docs/test-plan.md), and [`docs/bug-reports`](docs/bug-reports) gives the format for bug reports.
 
 ## How it's built
 
