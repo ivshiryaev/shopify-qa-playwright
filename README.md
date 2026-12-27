@@ -37,6 +37,7 @@ Create a `.env` file in the repo root (it's git-ignored) with:
 | `STORE_URL` | Optional, defaults to `https://headless-cat.myshopify.com` |
 | `SHOPIFY_STOREFRONT_PASSWORD` | Online Store → Preferences → Password protection |
 | `SHOPIFY_STOREFRONT_TOKEN` | Headless channel → your storefront → Storefront API → Public access token |
+| `SHOPIFY_SIGNATURE_INPUT`, `SHOPIFY_SIGNATURE` | Optional, for when bot protection answers with HTTP 429: Online Store → Preferences → Crawler access → Create signature, for the domain in `STORE_URL`. Wrap each value in single quotes. A signature lasts 90 days at most. |
 
 ```sh
 npm test               # everything, including @orders
@@ -57,7 +58,7 @@ The tests expect this in the store admin:
 
 ## CI
 
-[`.github/workflows/e2e.yml`](.github/workflows/e2e.yml) type-checks and runs the suite on every push and pull request (without `@orders`), and the full suite nightly and from the Actions tab. It needs the two secrets above as repository secrets. The latest report from `main` is published to GitHub Pages.
+[`.github/workflows/e2e.yml`](.github/workflows/e2e.yml) type-checks and runs the suite on every push and pull request (without `@orders`), and the full suite nightly and from the Actions tab. It needs the password, token and signature variables above as repository secrets. The latest report from `main` is published to GitHub Pages.
 
 ## License
 

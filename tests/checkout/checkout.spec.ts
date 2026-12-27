@@ -29,7 +29,7 @@ test.describe('Checkout', () => {
     await expect(page.getByText('Enter a last name').first()).toBeVisible();
     await expect(page.getByText('Enter an address').first()).toBeVisible();
     await expect(page.getByText('Enter a city').first()).toBeVisible();
-    await expect(page.getByText('Enter a ZIP code').first()).toBeVisible();
+    await expect(page.getByText('Enter a ZIP / postal code').first()).toBeVisible();
     await expect(page).toHaveURL(/\/checkouts\//);
   });
 
@@ -58,6 +58,7 @@ test.describe('Checkout', () => {
   });
 
   test('TC-CO-06 a Bogus Gateway approval places the order', { tag: '@orders' }, async ({ page, checkout }) => {
+    test.setTimeout(120_000); // Payment processing alone may take up to a minute.
     await checkout.fillContactAndAddress(shopper);
     await checkout.fillCard(bogusCards.approved);
     await checkout.payNow.click();
@@ -67,6 +68,7 @@ test.describe('Checkout', () => {
   });
 
   test('TC-CO-07 a Bogus Gateway decline keeps the shopper in checkout with an error', { tag: '@orders' }, async ({ page, checkout }) => {
+    test.setTimeout(120_000); // Payment processing alone may take up to a minute.
     await checkout.fillContactAndAddress(shopper);
     await checkout.fillCard(bogusCards.declined);
     await checkout.payNow.click();

@@ -7,7 +7,7 @@ export type GraphQLResponse<T> = { data?: T; errors?: GraphQLError[] };
 export class StorefrontClient {
   constructor(
     private readonly request: APIRequestContext,
-    private readonly options: { apiVersion: string; token?: string },
+    private readonly options: { apiVersion: string; token?: string; headers?: Record<string, string> },
   ) {}
 
   get endpoint(): string {
@@ -15,7 +15,7 @@ export class StorefrontClient {
   }
 
   async query<T>(query: string, variables: Record<string, unknown> = {}): Promise<{ status: number; body: GraphQLResponse<T> }> {
-    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    const headers: Record<string, string> = { 'Content-Type': 'application/json', ...this.options.headers };
     if (this.options.token) headers['X-Shopify-Storefront-Access-Token'] = this.options.token;
     const response = await this.request.post(this.endpoint, { headers, data: { query, variables } });
     return { status: response.status(), body: (await response.json()) as GraphQLResponse<T> };

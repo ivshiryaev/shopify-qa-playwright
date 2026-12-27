@@ -1,4 +1,4 @@
-import type { FrameLocator, Locator, Page } from '@playwright/test';
+import { expect, type FrameLocator, type Locator, type Page } from '@playwright/test';
 
 type CardField = 'number' | 'expiry' | 'verification_value' | 'name';
 
@@ -17,14 +17,18 @@ export class CheckoutPage {
   readonly payNow: Locator;
 
   constructor(readonly page: Page) {
+    // Checkout adds hidden decoy inputs with the same labels as the real fields, to catch bots that autofill.
+    const field = (label: string | RegExp, options?: { exact?: boolean }): Locator =>
+      page.getByLabel(label, options).and(page.locator(':not([data-autofill-honeypot])'));
+
     this.email = page.getByRole('textbox', { name: /^Email/ });
-    this.country = page.getByLabel('Country/Region');
-    this.firstName = page.getByLabel(/^First name/);
-    this.lastName = page.getByLabel('Last name', { exact: true });
-    this.address1 = page.getByLabel('Address', { exact: true });
-    this.city = page.getByLabel('City', { exact: true });
-    this.state = page.getByLabel('State', { exact: true });
-    this.postalCode = page.getByLabel('ZIP code', { exact: true });
+    this.country = field('Country/Region');
+    this.firstName = field(/^First name/);
+    this.lastName = field('Last name', { exact: true });
+    this.address1 = field('Address', { exact: true });
+    this.city = field('City', { exact: true });
+    this.state = field('State', { exact: true });
+    this.postalCode = field('ZIP code', { exact: true });
     // The order summary renders twice (desktop sidebar, collapsed mobile summary): use the visible one.
     this.discountCode = page.getByRole('textbox', { name: 'Discount code or gift card' }).filter({ visible: true }).first();
     this.applyDiscount = page.getByRole('button', { name: 'Apply' }).filter({ visible: true }).first();
@@ -65,7 +69,14 @@ export class CheckoutPage {
 
   async fillCard(card: { number: string; name: string; expiry: string; cvv: string }): Promise<void> {
     await this.cardFrame('number').locator('input[name="number"]').fill(card.number);
-    await this.cardFrame('expiry').locator('input[name="expiry"]').pressSequentially(card.expiry.replace(/\D/g, ''));
+    // The expiry field reformats itself after every key and drops digits typed too fast: type slowly, then check.
+    const expiry = this.cardFrame('expiry').locator('input[name="expiry"]');
+    const digits = card.expiry.replace(/\D/g, '');
+    await expect(async () => {
+      await expiry.clear();
+      await expiry.pressSequentially(digits, { delay: 100 });
+      expect((await expiry.inputValue()).replace(/\D/g, ''), 'expiry date typed in full').toBe(digits);
+    }).toPass({ timeout: 15_000 });
     await this.cardFrame('verification_value').locator('input[name="verification_value"]').fill(card.cvv);
     // Name on card is prefilled from the address on some stores: replace it.
     await this.cardFrame('name').locator('input[name="name"]').fill(card.name);
