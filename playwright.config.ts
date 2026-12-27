@@ -36,10 +36,10 @@ export default defineConfig({
 
     // Theme pages in every engine and on phones.
     { name: 'chromium', testDir: './tests/storefront', dependencies: ['setup'], use: { ...devices['Desktop Chrome'], ...storefront } },
-    // { name: 'firefox', testDir: './tests/storefront', dependencies: ['setup'], use: { ...devices['Desktop Firefox'], ...storefront } },
-    // { name: 'webkit', testDir: './tests/storefront', dependencies: ['setup'], use: { ...devices['Desktop Safari'], ...storefront } },
-    // { name: 'mobile-chrome', testDir: './tests/storefront', dependencies: ['setup'], use: { ...devices['Pixel 7'], ...storefront } },
-    // { name: 'mobile-safari', testDir: './tests/storefront', dependencies: ['setup'], use: { ...devices['iPhone 15'], ...storefront } },
+    { name: 'firefox', testDir: './tests/storefront', dependencies: ['setup'], use: { ...devices['Desktop Firefox'], ...storefront } },
+    { name: 'webkit', testDir: './tests/storefront', dependencies: ['setup'], use: { ...devices['Desktop Safari'], ...storefront } },
+    { name: 'mobile-chrome', testDir: './tests/storefront', dependencies: ['setup'], use: { ...devices['Pixel 7'], ...storefront } },
+    { name: 'mobile-safari', testDir: './tests/storefront', dependencies: ['setup'], use: { ...devices['iPhone 15'], ...storefront } },
 
     // Checkout runs in one browser only: Shopify's checkout is the same in every engine,
     // and tests tagged @orders place real (Bogus Gateway) test orders.
